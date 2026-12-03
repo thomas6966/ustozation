@@ -344,3 +344,58 @@ h1,h2,h3,h4,h5{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* ======== v2: vivid hero, photo brand mark, livelier buttons ======== */
+.brand__mark{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid var(--amber);background:#000;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.nav:not(.is-stuck) .brand__name{color:#fff}
+.nav:not(.is-stuck) .brand__badge{background:rgba(255,255,255,.2);color:#fff}
+@media (min-width:981px){
+  .nav:not(.is-stuck) .nav__links{color:#fff}
+  .nav:not(.is-stuck) .nav__links a:hover{color:var(--amber)}
+}
+
+.hero{color:#fff}
+.hero__bg{z-index:-1;background:
+  radial-gradient(520px 380px at 90% 8%,rgba(236,72,153,.55),transparent 70%),
+  radial-gradient(520px 380px at 0% 95%,rgba(245,158,11,.55),transparent 70%),
+  radial-gradient(480px 360px at 100% 100%,rgba(16,185,129,.5),transparent 70%),
+  linear-gradient(135deg,#1D4ED8 0%,#4F46E5 55%,#7C3AED 100%)}
+.hero__bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.hero .lead{color:#E0E7FF}
+.hero .lead b{color:#fff}
+.hero__trust{color:#fff}
+.hero__trust svg{color:#6EE7B7}
+.badge--glass{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.hero .hl{background:none;padding:0}
+.hero .hl--blue{color:#67E8F9}
+.hero .hl--amber{color:#FCD34D}
+.hero .hl--green{color:#6EE7B7}
+
+.btn--hero{background:linear-gradient(135deg,#FBBF24,#F97316);color:#1c1300;box-shadow:0 12px 28px -8px rgba(249,115,22,.9),inset 0 -3px 0 rgba(0,0,0,.12);position:relative;overflow:hidden}
+.btn--hero::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn--hero svg{transition:transform .2s}
+.btn--hero:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.06)}
+.btn--hero:hover svg{transform:translateX(4px)}
+.btn--glass{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.btn--glass:hover{background:#fff;color:var(--blue-d);transform:translateY(-3px)}
+.play{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--blue-d);display:grid;place-items:center;padding-left:2px}
+.btn--glass:hover .play{background:var(--blue);color:#fff}
+
+.dash{box-shadow:0 40px 70px -24px rgba(15,23,42,.6),0 0 0 6px rgba(255,255,255,.18)}
+.float--photo,.float--note{color:var(--ink)}
+.float--note{color:#1c1300}
+.stats{background:linear-gradient(90deg,#0F172A,#1E1B4B)}
+
+@media (max-width:560px){
+  .hero{padding:96px 0 56px}
+  .hero__grid{gap:44px}
+  .hero h1{font-size:2.05rem;margin:14px 0 12px}
+  .hero .lead{font-size:1rem}
+  .lead__more,.hide-sm{display:none}
+  .hero__cta{margin:22px 0 18px;gap:10px}
+  .hero__trust{font-size:.82rem}
+  .brand__badge{display:none}
+  .dash__row{flex-direction:row}
+  .hint{display:none}
+}
