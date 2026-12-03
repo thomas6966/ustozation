@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USTOZATION — Miyani bo'shating, haftani rejalashtiring, muhimini bajaring</title>
+  <meta name="description" content="Getting Things Done, Feel-Good Productivity va Atomic Habits — bitta amaliy tizimda. USTOZATION unumdorlik va intizom kursi." />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav__in">
+    <a href="#top" class="brand" aria-label="USTOZATION bosh sahifa">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+      </span>
+      <span class="brand__name">USTOZATION</span>
+      <span class="badge badge--amber brand__badge">Fokus · Vaqt</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Asosiy menyu">
+      <a href="#about">Kurs haqida</a>
+      <a href="#books">3 Kitob Sintezi</a>
+      <a href="#program">Dastur</a>
+      <a href="#pricing">Narxlar</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn btn--primary nav__cta-mobile" data-open-modal>Joy band qilish</button>
+    </nav>
+    <button class="btn btn--primary nav__cta" data-open-modal>Joy band qilish</button>
+    <button class="nav__burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__copy reveal">
+      <span class="badge badge--blue"><i class="dot"></i> Yangi oqim · Joylar cheklangan</span>
+      <h1>Miyangizni <span class="hl hl--blue">bo'shating</span>, haftangizni <span class="hl hl--amber">rejalashtiring</span>, muhimini <span class="hl hl--green">oxiriga yetkazing</span>.</h1>
+      <p class="lead">USTOZATION uchta dunyoga mashhur kitobni — <b>Getting Things Done</b>, <b>Feel-Good Productivity</b> va <b>Atomic Habits</b> — bitta oddiy, amaliy tizimga jamladi. Endi hamma narsani yodda saqlash shart emas: yozing, tanlang, bajaring.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg" data-open-modal>Kursga yozilish
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a class="btn btn--ghost btn--lg" href="#program">Dasturni ko'rish</a>
+      </div>
+      <ul class="hero__trust">
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg> Haftasiga 3–4 soat yetarli</li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg> Kitoblarni o'qimagan bo'lsangiz ham bo'ladi</li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg> 7 kunlik pulni qaytarish kafolati</li>
+      </ul>
+    </div>
+
+    <!-- Dashboard preview -->
+    <div class="hero__visual reveal" style="--d:.12s">
+      <div class="dash" id="dash">
+        <div class="dash__head">
+          <div class="dash__title">
+            <span class="dash__ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <div><strong>Bugungi Fokus &amp; Haftalik Reja</strong><small id="dashDate">Dushanba · 09:00</small></div>
+          </div>
+          <span class="badge badge--green" id="dashStatus">Jarayonda</span>
+        </div>
+
+        <div class="dash__row">
+          <div class="meter" aria-label="Miya yuki">
+            <svg viewBox="0 0 80 80" width="84" height="84">
+              <circle cx="40" cy="40" r="33" class="meter__bg"/>
+              <circle cx="40" cy="40" r="33" class="meter__fg" id="meterFg" stroke-dasharray="207.3" stroke-dashoffset="207.3"/>
+            </svg>
+            <b id="meterPct">0%</b>
+          </div>
+          <div class="dash__clutter">
+            <small>Miya yuki</small>
+            <strong id="clutterText">25 ta ochiq g'ilof</strong>
+            <div class="chips" id="inbox">
+              <button class="chip" data-clear>Do'konga borish</button>
+              <button class="chip" data-clear>Mijozga javob</button>
+              <button class="chip" data-clear>Dars rejasi</button>
+              <button class="chip" data-clear>Soliq to'lovi</button>
+            </div>
+            <em class="hint">Bosing — tizimga yozilib, miyadan chiqadi</em>
+          </div>
+        </div>
+
+        <div class="dash__sec">
+          <div class="dash__label"><span>Bugungi 3 ta asosiy ish</span><span class="badge badge--amber" id="priCount">0/3</span></div>
+          <ul class="tasks" id="tasks">
+            <li><label><input type="checkbox" /><span class="box"></span><span class="t">Taklif (proposal) loyihasini tugatish</span><span class="tag tag--blue">Chuqur ish</span></label></li>
+            <li><label><input type="checkbox" /><span class="box"></span><span class="t">45 daqiqa o'qish yoki o'rganish</span><span class="tag tag--green">O'sish</span></label></li>
+            <li><label><input type="checkbox" /><span class="box"></span><span class="t">Oila bilan kechki sayr</span><span class="tag tag--amber">Oila</span></label></li>
+          </ul>
+        </div>
+
+        <div class="dash__sec">
+          <div class="dash__label"><span>Haftalik odat tekshiruvi</span><span class="streak">🔥 <b id="streak">4</b> kun ketma-ket</span></div>
+          <div class="week" id="week">
+            <button class="day is-done" data-day>Du</button>
+            <button class="day is-done" data-day>Se</button>
+            <button class="day is-done" data-day>Ch</button>
+            <button class="day is-done" data-day>Pa</button>
+            <button class="day is-today" data-day>Ju</button>
+            <button class="day" data-day>Sh</button>
+            <button class="day" data-day>Ya</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="float float--photo">
+        <img src="assets/ustoz-orange.jpg" alt="USTOZATION — Ismoil Abdusolikhov" width="56" height="56" />
+        <div><strong>Ismoil A.</strong><small>Siz bilan boshdan oxirigacha</small></div>
+      </div>
+      <div class="float float--note"><span>⏱</span> Bugun: 2 soat chuqur ish</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS (demo) ============ -->
+<section class="stats">
+  <div class="container stats__grid">
+    <div><b data-count="3">0</b><span>kitob — bitta tizim</span></div>
+    <div><b data-count="6">0</b><span>amaliy modul</span></div>
+    <div><b data-count="24">0</b><span>qisqa video dars</span></div>
+    <div><b data-count="15" data-suffix="+">0</b><span>tayyor shablon</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / PROBLEM ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Kurs haqida</span>
+      <h2>Nega hamma narsa <span class="hl hl--amber">boshingizda</span> qolib ketadi?</h2>
+      <p>Muammo — dangasalik emas. Muammo shundaki, miyamiz ro'yxat saqlash uchun emas, fikrlash uchun yaratilgan. Hamma narsani yodda tutishga urinsangiz, hech biriga to'liq e'tibor bera olmaysiz.</p>
+    </div>
+    <div class="problems">
+      <article class="problem reveal"><span class="problem__n">01</span><h3>Doimiy «nimadir esdan chiqdi» hissi</h3><p>Va'da bergan ishlar, kichik topshiriqlar, g'oyalar — hammasi bir vaqtda xotirada aylanadi.</p></article>
+      <article class="problem reveal" style="--d:.08s"><span class="problem__n">02</span><h3>Boshlash qiyin, kechiktirish oson</h3><p>Katta ish oldida qarshilik paydo bo'ladi. Natijada kun band o'tadi, lekin muhim ish joyida turadi.</p></article>
+      <article class="problem reveal" style="--d:.16s"><span class="problem__n">03</span><h3>Reja bor, lekin tizim yo'q</h3><p>Dushanba kuni kuch bilan boshlanadi, chorshanbada so'nadi. Hafta ritmi bo'lmasa, niyat niyat bo'lib qoladi.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 BOOKS ============ -->
+<section class="section section--tint" id="books">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">3 Kitob Sintezi</span>
+      <h2>Uchta kitob. Uchta to'siq. <span class="hl hl--blue">Bitta tizim.</span></h2>
+      <p>Har bir kitob alohida muammoni hal qiladi. USTOZATION ularni shunday birlashtirdiki, siz uchtasini ham o'qib chiqmasdan, har birining eng ishlaydigan qismini kundalik hayotda qo'llaysiz.</p>
+    </div>
+
+    <div class="books">
+      <article class="book book--blue reveal">
+        <div class="book__top">
+          <span class="book__cover" aria-hidden="true">GTD</span>
+          <div><small>David Allen</small><h3>Getting Things Done</h3></div>
+        </div>
+        <span class="badge badge--blue">Miyani bo'shatish</span>
+        <h4>25 ta ochiq g'ilofni boshingizda ushlamang</h4>
+        <ul>
+          <li>Hamma narsani «ishonchli tizim»ga yozib qo'yish</li>
+          <li>Har bir ish uchun aniq <b>keyingi qadam</b>ni belgilash</li>
+          <li>Haftalik ko'rib chiqish bilan tizimni toza saqlash</li>
+        </ul>
+        <p class="book__out"><b>Natija:</b> ichki shovqin pasayadi, fikr tiniqlashadi.</p>
+      </article>
+
+      <article class="book book--green reveal" style="--d:.08s">
+        <div class="book__top">
+          <span class="book__cover" aria-hidden="true">FGP</span>
+          <div><small>Ali Abdaal</small><h3>Feel-Good Productivity</h3></div>
+        </div>
+        <span class="badge badge--green">Hozirgi ishga diqqat va kuch</span>
+        <h4>Qarshilikni yeng — o'zingizni ayblamasdan</h4>
+        <ul>
+          <li>Ishni quvnoqroq, yengilroq va qiziqarliroq qilish</li>
+          <li>Kichik, qo'rqinchli bo'lmagan birinchi qadam</li>
+          <li>Kuch va kayfiyatni zo'riqishsiz boshqarish</li>
+        </ul>
+        <p class="book__out"><b>Natija:</b> boshlash osonlashadi, charchoq kamayadi.</p>
+      </article>
+
+      <article class="book book--amber reveal" style="--d:.16s">
+        <div class="book__top">
+          <span class="book__cover" aria-hidden="true">AH</span>
+          <div><small>James Clear</small><h3>Atomic Habits</h3></div>
+        </div>
+        <span class="badge badge--amber">Haftalik reja va odatlar</span>
+        <h4>Niyatni har hafta ishlaydigan tizimga aylantiring</h4>
+        <ul>
+          <li>Kichik, takrorlanadigan kundalik odatlar</li>
+          <li>«Kim bo'lishni xohlayman» asosidagi intizom</li>
+          <li>Hafta ritmi: muhim ishlar hech qachon unutilmaydi</li>
+        </ul>
+        <p class="book__out"><b>Natija:</b> izchillik — motivatsiyasiz ham davom etadi.</p>
+      </article>
+    </div>
+
+    <div class="flow reveal" aria-label="Tizim qadamlari">
+      <div class="flow__step"><b>1</b><span>Yozing</span></div>
+      <i></i>
+      <div class="flow__step"><b>2</b><span>Tanlang</span></div>
+      <i></i>
+      <div class="flow__step"><b>3</b><span>Rejalang</span></div>
+      <i></i>
+      <div class="flow__step"><b>4</b><span>Bajaring</span></div>
+      <i></i>
+      <div class="flow__step"><b>5</b><span>Ko'rib chiqing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTRUCTOR ============ -->
+<section class="section instructor">
+  <div class="container instructor__grid">
+    <div class="instructor__photo reveal">
+      <div class="instructor__frame">
+        <img src="assets/ustoz-white.jpg" alt="Ismoil Abdusolikhov — USTOZATION muallifi" width="640" height="636" loading="lazy" />
+      </div>
+      <span class="float float--a">🎯 Amaliy yondashuv</span>
+      <span class="float float--b">✅ Tizimli intizom</span>
+    </div>
+    <div class="instructor__copy reveal" style="--d:.1s">
+      <span class="eyebrow eyebrow--light">Muallif</span>
+      <h2>Ismoil Abdusolikhov — <span class="hl hl--amber">USTOZATION</span></h2>
+      <p>«Men sizga yana bir motivatsion nutq bermoqchi emasman. Men sizga har kuni ishlaydigan, oddiy va halol tizim bermoqchiman — oilangiz, sog'ligingiz va dam olishingizni qurbon qilmasdan.»</p>
+      <ul class="ticks">
+        <li>Kitoblardagi g'oyalarni o'zbek tilida, hayotiy misollar bilan tushuntiradi</li>
+        <li>Har bir darsdan keyin bajariladigan aniq topshiriq beradi</li>
+        <li>Haddan tashqari «hustle» madaniyatiga emas, barqaror natijaga ishonadi</li>
+      </ul>
+      <button class="btn btn--amber btn--lg" data-open-modal>Ustoz bilan boshlash</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRICULUM ============ -->
+<section class="section" id="program">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Dastur</span>
+      <h2>6 modul — <span class="hl hl--green">qadamma-qadam</span> natijaga</h2>
+      <p>Har bir modul: qisqa video darslar, bitta amaliy mashq, tayyor shablon va o'lchanadigan natija.</p>
+    </div>
+
+    <div class="mods" id="mods">
+      <!-- modules injected by app.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Fikrlar</span>
+      <h2>Birinchi sinov guruhi nima dedi?</h2>
+      <p class="demo-note">Namuna matnlar — taqdimot uchun. Haqiqiy sharhlar bilan almashtiriladi.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote>«Birinchi haftadayoq boshimdagi 40 ga yaqin ish ro'yxatga tushdi. Xuddi yelkamdan tosh tushgandek bo'ldi.»</blockquote>
+        <figcaption><span class="av av--blue">DM</span><div><b>Dilshod M.</b><small>Marketing menejeri</small></div></figcaption>
+      </figure>
+      <figure class="quote reveal" style="--d:.08s">
+        <blockquote>«Haftalik ko'rib chiqish — eng foydali odat bo'ldi. Endi dushanba ertalab nima qilishni aniq bilaman.»</blockquote>
+        <figcaption><span class="av av--green">NS</span><div><b>Nilufar S.</b><small>Frilanser dizayner</small></div></figcaption>
+      </figure>
+      <figure class="quote reveal" style="--d:.16s">
+        <blockquote>«Ishlayman, oilaga vaqt ajrataman, lekin o'zimni aybdor his qilmayman. Aynan shu menga kerak edi.»</blockquote>
+        <figcaption><span class="av av--amber">JA</span><div><b>Jasur A.</b><small>Kichik biznes egasi</small></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Narxlar</span>
+      <h2>O'zingizga mos <span class="hl hl--blue">yo'lni</span> tanlang</h2>
+      <p class="demo-note">Namuna narxlar — mijoz taqdimoti uchun. Yakuniy tariflar e'lon qilinganda o'zgarishi mumkin.</p>
+      <div class="toggle" role="tablist" aria-label="To'lov turi">
+        <button class="is-on" data-plan="once" role="tab" aria-selected="true">Bir marta to'lov</button>
+        <button data-plan="split" role="tab" aria-selected="false">3 oyga bo'lib <span class="badge badge--amber">Qulay</span></button>
+      </div>
+    </div>
+
+    <div class="tiers" id="tiers">
+      <article class="tier" data-tier="basic" data-price="490000" tabindex="0">
+        <h3>Asosiy</h3><p class="tier__sub">Standard — tizimni o'zingiz quring</p>
+        <div class="price"><b data-price-out>490 000</b><span data-price-unit>so'm</span></div>
+        <small class="price__note" data-price-note>bir martalik to'lov</small>
+        <ul>
+          <li>6 modul, 24 ta video dars</li>
+          <li>Asosiy shablonlar to'plami</li>
+          <li>Har modulda amaliy topshiriq</li>
+          <li>Yopiq chatga 3 oy kirish</li>
+        </ul>
+        <button class="btn btn--ghost btn--block" data-open-modal data-choose="Asosiy">Asosiyni tanlash</button>
+      </article>
+
+      <article class="tier tier--featured is-selected" data-tier="pro" data-price="890000" tabindex="0">
+        <span class="tier__flag">Eng ko'p tanlanadi</span>
+        <h3>Faol</h3><p class="tier__sub">Pro + Shablonlar — tez natija uchun</p>
+        <div class="price"><b data-price-out>890 000</b><span data-price-unit>so'm</span></div>
+        <small class="price__note" data-price-note>bir martalik to'lov</small>
+        <ul>
+          <li><b>Asosiydagi hammasi</b></li>
+          <li>15+ tayyor shablon (Notion / qog'oz)</li>
+          <li>Haftalik ko'rib chiqish nazorat ro'yxati</li>
+          <li>Oylik jonli savol-javob</li>
+          <li>Yopiq chatga 12 oy kirish</li>
+        </ul>
+        <button class="btn btn--primary btn--block" data-open-modal data-choose="Faol">Faolni tanlash</button>
+      </article>
+
+      <article class="tier" data-tier="vip" data-price="2490000" tabindex="0">
+        <h3>VIP</h3><p class="tier__sub">Shaxsiy tahlil — yakkama-yakka</p>
+        <div class="price"><b data-price-out>2 490 000</b><span data-price-unit>so'm</span></div>
+        <small class="price__note" data-price-note>bir martalik to'lov</small>
+        <ul>
+          <li><b>Faoldagi hammasi</b></li>
+          <li>2 ta shaxsiy 45 daqiqalik tahlil</li>
+          <li>Haftalik rejangizga yozma fikr</li>
+          <li>Ustoz bilan to'g'ridan-to'g'ri aloqa</li>
+          <li>Umrbod yangilanishlar</li>
+        </ul>
+        <button class="btn btn--ghost btn--block" data-open-modal data-choose="VIP">VIPni tanlash</button>
+      </article>
+    </div>
+
+    <div class="guarantee reveal">
+      <span class="guarantee__ico">🛡️</span>
+      <div><b>7 kunlik halol kafolat.</b> Dastlabki 7 kun ichida kurs sizga mos kelmasa, savolsiz pulingizni qaytaramiz. Bosim ham, sun'iy shoshilish ham yo'q.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--tint" id="faq">
+  <div class="container container--narrow">
+    <div class="section__head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Ko'p beriladigan savollar</h2>
+    </div>
+    <div class="faq" id="faqList">
+      <!-- injected by app.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="container final__in reveal">
+    <img class="final__avatar" src="assets/ustoz-orange.jpg" alt="USTOZATION" width="96" height="96" loading="lazy" />
+    <h2>Bu hafta boshqacha bo'lishi mumkin.</h2>
+    <p>Bir hafta oldin hamma narsani yodda saqlashga urinardingiz. Keyingi hafta — yozilgan, rejalangan va bajarilgan ishlar bilan boshlang. Birinchi qadamni bugun qo'ying.</p>
+    <div class="final__cta">
+      <button class="btn btn--amber btn--lg" data-open-modal>Joy band qilish</button>
+      <a class="btn btn--outline-light btn--lg" href="#pricing">Narxlarni ko'rish</a>
+    </div>
+    <small>— Ismoil, USTOZATION</small>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="#top" class="brand brand--light"><span class="brand__mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><span class="brand__name">USTOZATION</span></a>
+      <p>Miyani bo'shating. Haftani rejalang. Muhimini bajaring.</p>
+    </div>
+    <div><h5>Sahifa</h5><a href="#about">Kurs haqida</a><a href="#books">3 Kitob Sintezi</a><a href="#program">Dastur</a></div>
+    <div><h5>Yordam</h5><a href="#pricing">Narxlar</a><a href="#faq">FAQ</a><a href="#" data-open-modal>Joy band qilish</a></div>
+    <div><h5>Bog'lanish</h5><a href="#">Telegram</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+  </div>
+  <div class="container footer__bar">
+    <span>© <span id="year"></span> USTOZATION. Barcha huquqlar himoyalangan.</span>
+    <span>Taqdimot namunasi (prototip) — matn va narxlar yakuniy emas.</span>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__x" data-close-modal aria-label="Yopish">×</button>
+
+    <form id="enrollForm" novalidate>
+      <span class="badge badge--blue">Kutish ro'yxati</span>
+      <h3 id="modalTitle">Joyingizni band qiling</h3>
+      <p class="modal__sub">Ma'lumotlaringizni qoldiring — ochilish haqida birinchilardan bo'lib xabar beramiz. To'lov hozir talab qilinmaydi.</p>
+
+      <label class="field"><span>Ismingiz</span>
+        <input type="text" name="name" placeholder="Masalan, Dilshod" autocomplete="given-name" required />
+        <em class="err" data-err="name">Iltimos, ismingizni kiriting</em>
+      </label>
+      <label class="field"><span>Telefon raqam</span>
+        <input type="tel" name="phone" placeholder="+998 90 123 45 67" autocomplete="tel" required />
+        <em class="err" data-err="phone">Raqamni to'liq kiriting (+998 XX XXX XX XX)</em>
+      </label>
+      <label class="field"><span>Tarif</span>
+        <select name="plan">
+          <option>Asosiy</option><option selected>Faol</option><option>VIP</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn--primary btn--lg btn--block">Joyni band qilish</button>
+      <small class="modal__fine">Spam yubormaymiz. Xohlagan payt chiqib ketishingiz mumkin.</small>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="done__ok"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h3>Tayyor, <span id="doneName">do'stim</span>! 🎉</h3>
+      <p id="doneText">Joyingiz band qilindi.</p>
+      <div class="done__next">
+        <b>Keyingi qadam:</b> kutish vaqtida bitta oddiy mashq — hozir boshingizdagi 10 ta ishni qog'ozga yozib chiqing. Miyangiz allaqachon yengillasha boshlaydi.
+      </div>
+      <button class="btn btn--primary btn--block" data-close-modal>Yopish</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
