@@ -399,3 +399,12 @@ h1,h2,h3,h4,h5{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
   .dash__row{flex-direction:row}
   .hint{display:none}
 }
+
+/* fix: dashboard text must stay dark inside the white card */
+.dash{color:var(--ink)}
+.dash__title small,.dash__clutter small{color:var(--ink-3)}
+.dash__title strong,.dash__clutter strong,.dash__label{color:var(--ink)}
+.tasks .t{color:var(--ink)}
+.tasks input:checked ~ .t{color:var(--ink-3)}
+.meter b{color:var(--ink)}
+.float--photo strong{color:var(--ink)}
